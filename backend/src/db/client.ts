@@ -1,7 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const { DatabaseSync } = require('node:sqlite');
+import { DatabaseSync } from 'node:sqlite';
 import { config } from '../config';
 
 export type SqlValue = string | number | null;
@@ -116,8 +115,9 @@ class DbClient {
   }
 
   private initSchema() {
+    const baseDir = typeof __dirname !== 'undefined' ? __dirname : process.cwd();
     const candidates = [
-      path.resolve(__dirname, 'schema.sql'),
+      path.resolve(baseDir, 'schema.sql'),
       path.resolve(process.cwd(), 'src/db/schema.sql'),
       path.resolve(process.cwd(), 'backend/dist/db/schema.sql'),
       path.resolve(process.cwd(), 'backend/src/db/schema.sql'),

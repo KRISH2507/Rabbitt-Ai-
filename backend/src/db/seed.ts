@@ -335,7 +335,11 @@ export function runSeed(forceReset = true): void {
     );
   });
 
-  if (require.main === module) {
+  if (
+    typeof require !== 'undefined' &&
+    typeof module !== 'undefined' &&
+    require.main === module
+  ) {
     generateSampleDataFiles();
   }
   console.log('Seed completed successfully.');
@@ -419,6 +423,10 @@ export function generateSampleDataFiles(): void {
   fs.writeFileSync(path.join(sampleDir, 'blackberrys-inventory-sample.csv'), csvContent, 'utf-8');
 }
 
-if (require.main === module) {
+if (
+  typeof require !== 'undefined' &&
+  typeof module !== 'undefined' &&
+  require.main === module
+) {
   runSeed(true);
 }

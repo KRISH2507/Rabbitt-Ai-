@@ -11,22 +11,48 @@ import { promptRouter } from './routes/promptRoutes';
 import { agentRouter } from './routes/agentRoutes';
 
 export function createApp() {
-  // Initialize DB & auto-seed if empty
-  getDb();
-  runSeed(false);
-
   const app = express();
   app.use(helmet({ crossOriginResourcePolicy: false }));
   app.use(cors({ origin: config.corsOrigin === '*' ? true : config.corsOrigin, credentials: true }));
   app.use(express.json({ limit: '5mb' }));
 
+  let initialized = false;
+  const ensureDb = () => {
+    if (!initialized) {
+      getDb();
+      runSeed(false);
+      initialized = true;
+    }
+  };
+
   app.get('/health', (_req, res) => {
-    res.json({
-      status: 'ok',
-      service: 'blackberrys-admin-backend',
-      brand: config.brandName,
-      timestamp: new Date().toISOString(),
-    });
+    try {
+      ensureDb();
+      res.json({
+        status: 'ok',
+        service: 'blackberrys-admin-backend',
+        brand: config.brandName,
+        node: process.version,
+        timestamp: new Date().toISOString(),
+      });
+    } catch (err) {
+      res.status(500).json({
+        status: 'error',
+        error: err instanceof Error ? err.message : String(err),
+      });
+    }
+  });
+
+  app.use((_req, res, next) => {
+    try {
+      ensureDb();
+      next();
+    } catch (err) {
+      res.status(500).json({
+        error: 'Database initialization failed',
+        detail: err instanceof Error ? err.message : String(err),
+      });
+    }
   });
 
   // Root discovery redirects/hints toward admin API & agentic JSON manifest (no public storefront)
@@ -52,7 +78,13 @@ export function createApp() {
 const app = createApp();
 export default app;
 
-if (require.main === module) {
+const isDirectRun =
+  !process.env.VERCEL &&
+  typeof require !== 'undefined' &&
+  typeof module !== 'undefined' &&
+  require.main === module;
+
+if (isDirectRun) {
   app.listen(config.port, () => {
     console.log(`Blackberrys AdminOS Backend listening on http://localhost:${config.port}`);
     console.log(`Agentic JSON Manifest: http://localhost:${config.port}/agent/v1/manifest`);
