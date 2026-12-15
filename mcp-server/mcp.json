@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "blackberrys-inventory-stdio": {
+      "command": "npx",
+      "args": ["tsx", "mcp-server/src/stdio.ts"],
+      "env": {
+        "BACKEND_URL": "http://localhost:4000",
+        "AGENT_KEY": "agt_inventory_ops",
+        "AGENT_SECRET": "operator-secret-2026"
+      }
+    },
+    "blackberrys-inventory-remote": {
+      "url": "http://localhost:4001/mcp",
+      "headers": {
+        "Authorization": "Bearer mcp-gateway-dev-token-2026"
+      }
+    }
+  }
+}

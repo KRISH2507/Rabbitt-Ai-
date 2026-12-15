@@ -1,0 +1,6 @@
+sku,title,category,variant_title,price,cost_price,stock_qty,reorder_point,warehouse,status
+BB-SAMPLE-SHIRT-01,Blackberrys TechPro Stretch Shirt - Royal Navy,Formal Shirts,40 / Slim Fit,2999,1450,65,20,Gurugram-HQ,active
+BB-SAMPLE-BLAZER-02,Blackberrys Casuale Linen Blazer - Sand,Blazers,42 / Regular,8999,4400,12,15,Mumbai-West,active
+BB-SAMPLE-TROUSER-03,Blackberrys Urban Slim Trouser - Charcoal,Trousers,32 / Slim,3499,1680,48,18,Bengaluru-South,active
+BB-SAMPLE-SUIT-04,Blackberrys Bandhgala Heritage Suit - Midnight,Suits,40 / Tailored,14999,7600,9,10,Gurugram-HQ,active
+BB-SAMPLE-SHOE-05,Blackberrys Handcrafted Oxford Brogue - Tan,Footwear & Accessories,UK 9,5999,2950,34,12,Mumbai-West,active
