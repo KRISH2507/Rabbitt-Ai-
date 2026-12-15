@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs';
 import * as XLSX from 'xlsx';
 import { getDb } from './client';
 import { AGENT_ROLE_SCOPES, AgentRole, HumanRole } from '../middleware/auth';
+import rawProductsJson from './blackberrys-raw.json';
 
 interface RawProduct {
   external_id: string;
@@ -149,17 +150,7 @@ export function runSeed(forceReset = true): void {
     }
 
     // 3. Seed Real Blackberrys Products + Variants
-    const rawCandidates = [
-      path.resolve(__dirname, 'blackberrys-raw.json'),
-      path.resolve(process.cwd(), 'src/db/blackberrys-raw.json'),
-      path.resolve(process.cwd(), 'backend/dist/db/blackberrys-raw.json'),
-      path.resolve(process.cwd(), 'backend/src/db/blackberrys-raw.json'),
-    ];
-    const rawPath = rawCandidates.find((p) => fs.existsSync(p));
-    if (!rawPath) {
-      throw new Error(`blackberrys-raw.json not found in: ${rawCandidates.join(', ')}`);
-    }
-    const rawProducts = JSON.parse(fs.readFileSync(rawPath, 'utf-8')) as RawProduct[];
+    const rawProducts = rawProductsJson as RawProduct[];
 
     const insertedVariants: Array<{
       productId: number;

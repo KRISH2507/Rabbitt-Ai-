@@ -1,21 +1,37 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm install --prefix backend && npm install --prefix mcp-server && npm install --prefix frontend",
-  "buildCommand": "npm run build --prefix backend && npm run build --prefix mcp-server && npm run build --prefix frontend",
-  "outputDirectory": "frontend/dist",
-  "functions": {
-    "api/backend.js": {
-      "includeFiles": "backend/dist/**"
+  "services": {
+    "frontend": {
+      "root": "frontend",
+      "framework": "vite",
+      "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
+      ]
     },
-    "api/mcp.js": {
-      "includeFiles": "mcp-server/dist/**"
+    "backend": {
+      "root": "backend",
+      "framework": "express",
+      "entrypoint": "src/index.ts"
+    },
+    "mcp-server": {
+      "root": "mcp-server",
+      "framework": "express",
+      "entrypoint": "src/http.ts",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "backend",
+          "format": "url",
+          "env": "BACKEND_URL"
+        }
+      ]
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/backend" },
-    { "source": "/agent/(.*)", "destination": "/api/backend" },
-    { "source": "/health", "destination": "/api/backend" },
-    { "source": "/mcp", "destination": "/api/mcp" },
-    { "source": "/((?!api/|agent/|mcp|health).*)", "destination": "/index.html" }
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/agent/(.*)", "destination": { "service": "backend" } },
+    { "source": "/health", "destination": { "service": "backend" } },
+    { "source": "/mcp", "destination": { "service": "mcp-server" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
   ]
 }

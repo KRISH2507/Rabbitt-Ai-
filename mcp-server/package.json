@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Authenticated MCP Server for Blackberrys Inventory & Agentic JSON Platform",
   "main": "dist/http.js",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "build": "tsc",
     "start": "node dist/http.js",

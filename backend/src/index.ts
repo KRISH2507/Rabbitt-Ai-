@@ -49,8 +49,10 @@ export function createApp() {
   return app;
 }
 
+const app = createApp();
+export default app;
+
 if (require.main === module) {
-  const app = createApp();
   app.listen(config.port, () => {
     console.log(`Blackberrys AdminOS Backend listening on http://localhost:${config.port}`);
     console.log(`Agentic JSON Manifest: http://localhost:${config.port}/agent/v1/manifest`);

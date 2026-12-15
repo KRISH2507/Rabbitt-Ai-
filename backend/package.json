@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Admin-side D2C Inventory Management Backend with Prompt CRUD, Agentic JSON Serving, and RBAC",
   "main": "dist/index.js",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc && node -e \"const fs=require('fs'); fs.copyFileSync('src/db/schema.sql','dist/db/schema.sql'); fs.copyFileSync('src/db/blackberrys-raw.json','dist/db/blackberrys-raw.json');\"",
