@@ -19,10 +19,9 @@ An internal, admin-only E-Commerce Inventory Management System built for **Black
 ---
 
 ## Live Deployed Links
-> Replace placeholders below once deployed to your hosting provider (e.g., Vercel for `frontend/`, Render/Railway for `backend/` and `mcp-server/`):
-- **Admin Web App**: `https://your-admin-app.vercel.app`
-- **Backend & Agentic JSON Base URL**: `https://your-backend.onrender.com/agent/v1/manifest`
-- **MCP Server URL (Streamable HTTP)**: `https://your-mcp-server.onrender.com/mcp`
+- **Admin Web App**: https://rabbitt-ai-iota.vercel.app
+- **Backend & Agentic JSON Manifest**: https://rabbitt-ai-iota.vercel.app/agent/v1/manifest
+- **MCP Server URL (Streamable HTTP)**: https://rabbitt-ai-iota.vercel.app/mcp
 
 ---
 
