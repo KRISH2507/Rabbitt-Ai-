@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "tsc && node -e \"const fs=require('fs'); fs.copyFileSync('src/db/schema.sql','dist/db/schema.sql'); fs.copyFileSync('src/db/blackberrys-raw.json','dist/db/blackberrys-raw.json');\"",
+    "build": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.js --external:node:sqlite && node -e \"const fs=require('fs'); fs.mkdirSync('dist/db',{recursive:true}); fs.copyFileSync('src/db/schema.sql','dist/db/schema.sql'); fs.copyFileSync('src/db/blackberrys-raw.json','dist/db/blackberrys-raw.json');\"",
     "start": "node dist/index.js",
     "seed": "tsx src/db/seed.ts",
     "test": "tsx src/tests/api.test.ts"
@@ -31,6 +31,7 @@
     "@types/jsonwebtoken": "^9.0.7",
     "@types/multer": "^1.4.12",
     "@types/node": "^22.10.2",
+    "esbuild": "^0.25.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   }

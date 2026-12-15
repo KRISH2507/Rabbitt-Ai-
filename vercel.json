@@ -4,6 +4,7 @@
     "frontend": {
       "root": "frontend",
       "framework": "vite",
+      "installCommand": "npm install",
       "rewrites": [
         { "source": "/(.*)", "destination": "/index.html" }
       ]
@@ -11,11 +12,13 @@
     "backend": {
       "root": "backend",
       "framework": "express",
+      "installCommand": "npm install",
       "entrypoint": "src/index.ts"
     },
     "mcp-server": {
       "root": "mcp-server",
       "framework": "express",
+      "installCommand": "npm install",
       "entrypoint": "src/http.ts",
       "bindings": [
         {

@@ -2,6 +2,11 @@
   "name": "blackberrys-admin-monorepo",
   "version": "1.0.0",
   "private": true,
+  "workspaces": [
+    "backend",
+    "mcp-server",
+    "frontend"
+  ],
   "engines": {
     "node": "24.x"
   },
