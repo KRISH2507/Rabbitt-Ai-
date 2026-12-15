@@ -29,6 +29,8 @@ class DbClient {
     const candidates = [
       path.resolve(__dirname, 'schema.sql'),
       path.resolve(process.cwd(), 'src/db/schema.sql'),
+      path.resolve(process.cwd(), 'backend/dist/db/schema.sql'),
+      path.resolve(process.cwd(), 'backend/src/db/schema.sql'),
     ];
     const schemaPath = candidates.find((p) => fs.existsSync(p));
     if (!schemaPath) {

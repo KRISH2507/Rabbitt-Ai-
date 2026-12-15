@@ -10,6 +10,6 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src/server.ts", "src/stdio.ts", "src/http.ts"],
+  "include": ["src/server.ts", "src/stdio.ts", "src/http.ts", "src/httpHandler.ts"],
   "exclude": ["node_modules", "dist", "src/test-mcp.ts"]
 }

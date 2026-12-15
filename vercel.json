@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install --prefix backend && npm install --prefix mcp-server && npm install --prefix frontend",
+  "buildCommand": "npm run build --prefix backend && npm run build --prefix mcp-server && npm run build --prefix frontend",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/backend.js": {
+      "includeFiles": "backend/dist/**"
+    },
+    "api/mcp.js": {
+      "includeFiles": "mcp-server/dist/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/backend" },
+    { "source": "/agent/(.*)", "destination": "/api/backend" },
+    { "source": "/health", "destination": "/api/backend" },
+    { "source": "/mcp", "destination": "/api/mcp" },
+    { "source": "/((?!api/|agent/|mcp|health).*)", "destination": "/index.html" }
+  ]
+}

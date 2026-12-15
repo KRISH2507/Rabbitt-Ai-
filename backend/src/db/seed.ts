@@ -152,6 +152,8 @@ export function runSeed(forceReset = true): void {
     const rawCandidates = [
       path.resolve(__dirname, 'blackberrys-raw.json'),
       path.resolve(process.cwd(), 'src/db/blackberrys-raw.json'),
+      path.resolve(process.cwd(), 'backend/dist/db/blackberrys-raw.json'),
+      path.resolve(process.cwd(), 'backend/src/db/blackberrys-raw.json'),
     ];
     const rawPath = rawCandidates.find((p) => fs.existsSync(p));
     if (!rawPath) {

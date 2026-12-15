@@ -7,7 +7,10 @@ dotenv.config({ path: path.resolve(process.cwd(), '../.env') });
 dotenv.config();
 
 export const mcpConfig = {
-  backendUrl: (process.env.BACKEND_URL || 'http://localhost:4000').replace(/\/$/, ''),
+  backendUrl: (
+    process.env.BACKEND_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:4000')
+  ).replace(/\/$/, ''),
   agentKey: process.env.AGENT_KEY || 'agt_inventory_ops',
   agentSecret: process.env.AGENT_SECRET || 'operator-secret-2026',
   mcpAuthToken: process.env.MCP_AUTH_TOKEN || 'mcp-gateway-dev-token-2026',
