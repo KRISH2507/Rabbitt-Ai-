@@ -6,11 +6,19 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '../.env') });
 dotenv.config();
 
+const isVercelRuntime = Boolean(
+  process.env.VERCEL || process.env.VERCEL_URL || process.cwd().startsWith('/var/task')
+);
+const rawBackendUrl = process.env.BACKEND_URL || '';
+const resolvedBackendUrl =
+  isVercelRuntime && (!rawBackendUrl || /^https?:\/\/(localhost|127\.0\.0\.1)/i.test(rawBackendUrl))
+    ? process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : 'http://localhost:4000'
+    : rawBackendUrl || 'http://localhost:4000';
+
 export const mcpConfig = {
-  backendUrl: (
-    process.env.BACKEND_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:4000')
-  ).replace(/\/$/, ''),
+  backendUrl: resolvedBackendUrl.replace(/\/$/, ''),
   agentKey: process.env.AGENT_KEY || 'agt_inventory_ops',
   agentSecret: process.env.AGENT_SECRET || 'operator-secret-2026',
   mcpAuthToken: process.env.MCP_AUTH_TOKEN || 'mcp-gateway-dev-token-2026',

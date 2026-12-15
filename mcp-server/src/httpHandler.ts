@@ -51,6 +51,19 @@ export function createMcpExpressApp() {
   app.use(cors());
   app.use(express.json());
 
+  app.use((req, _res, next) => {
+    const isVercel = Boolean(process.env.VERCEL || process.env.VERCEL_URL || process.cwd().startsWith('/var/task'));
+    if (
+      isVercel &&
+      req.headers.host &&
+      /^https?:\/\/(localhost|127\.0\.0\.1)/i.test(mcpConfig.backendUrl)
+    ) {
+      const proto = (req.headers['x-forwarded-proto'] as string) || 'https';
+      mcpConfig.backendUrl = `${proto}://${req.headers.host}`;
+    }
+    next();
+  });
+
   app.get(['/health', '/mcp'], (_req, res) => {
     res.json(getMcpHealthPayload());
   });
