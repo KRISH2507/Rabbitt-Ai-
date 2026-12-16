@@ -25,6 +25,27 @@ An internal, admin-only E-Commerce Inventory Management System built for **Black
 
 ---
 
+## Problem Understanding & Prompt Log (How This Was Built)
+
+Before jumping into code, here is the problem-statement breakdown and the progression of prompts used to design, challenge, and build **Blackberrys AdminOS**:
+
+### 1. Framing the Problem Statement & Architecture
+> *"I understand the problem statement like this: we are not building a customer-facing e-commerce storefront or cart. Instead, we need an internal, admin-only inventory control plane for a real D2C brand (Blackberrys) that bridges traditional ops (UI + Excel `.xlsx`/`.csv`) with AI-native workflows (Prompt CRUD, Prompt Dashboards, Agentic JSON endpoints, and an authenticated MCP server)—all gated by strict RBAC for both humans and AI agents. Let's map out the full architecture across `backend/`, `frontend/`, `mcp-server/`, and `docs/` first, and start building step by step. Is this fine—does my understanding of this architecture and separating human vs. agent flows look solid?"*
+
+### 2. Seeding Real Brand Data & Base RBAC
+> *"Let's pull real Blackberrys catalog data (`blackberrys.com/products.json`), normalize variants across multiple warehouses with realistic low-stock thresholds and 60-day sales history, and build the Express + SQLite backend with Excel upload/download and 3 human RBAC roles (`admin`, `inventory_manager`, `analyst`). Can we share one `inventoryService` layer across all endpoints so business logic isn't duplicated?"*
+
+### 3. Prompt-Ready CRUD, Excel Triggers & Dynamic Dashboards
+> *"Now let's build the Prompt Studio (`POST /api/prompts/execute`). I want admins to run CRUD operations, trigger Excel exports/uploads, and generate live Recharts dashboards from plain text—while still blocking an `analyst` with `403` if they prompt a write or delete. Also, let's pair LLM parsing (Gemini/OpenAI) with a deterministic intent fallback so evaluators never hit a failure if an API key isn't set. Is this hybrid approach good enough for reliability?"*
+
+### 4. Agentic JSON Serving, Dual Auth & MCP Server
+> *"Next, let's build the agent-facing JSON layer (`/agent/v1/*`) with its own `AGENT_JWT_SECRET` login flow (`agent_reader`, `agent_operator`, `agent_admin`) so human tokens can't impersonate agents and vice versa. Then connect an MCP server (`mcp-server/`) exposing tools and resources over both `stdio` and Streamable HTTP (`/mcp`), logging every human, prompt, agent, and MCP action into `audit_logs`. Does this RBAC boundary cover the security requirements properly?"*
+
+### 5. Reusable Brand-to-Agentic Setup Workflow & Deployment
+> *"Finally, let's create `scripts/setup-brand-platform.mjs` and `docs/setup-prompt.md` so any brand URL + Excel sheet can generate both a Shopify-compatible store setup and its agentic JSON manifest. Let's also configure `vercel.json` using Vercel Services, bundle the backend and MCP server cleanly for serverless execution, verify all tests, and push to GitHub. Check everything once—is everything working cleanly end to end?"*
+
+---
+
 ## Test Credentials (Ready to Use)
 
 ### Human Admin Roles (`/api/auth/login`)
